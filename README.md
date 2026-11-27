@@ -1,27 +1,20 @@
-# অফলাইন ভিডিও প্লেয়ার — Capacitor Android অ্যাপ
+# Pro Offline Video Player (Flutter)
 
-HTML/CSS/JS ওয়েব কোড (`www/`) Capacitor দিয়ে Android APK-তে রূপান্তরিত হয়।
+ফোনে ডাউনলোড করা বা ক্যামেরায় রেকর্ড করা সব ভিডিও অফলাইনে দেখার জন্য একটি প্রোফেশনাল ভিডিও প্লেয়ার অ্যাপ।
 
-## পদ্ধতি ১: GitHub Actions দিয়ে APK (কম্পিউটারে কিছু ইনস্টল লাগবে না)
-1. এই ফোল্ডারের সব ফাইল (`.github` ও `.gitignore` সহ) GitHub রিপোজিটরিতে `main` ব্রাঞ্চে আপলোড করুন।
-2. রিপোজিটরির **Actions** ট্যাবে "Build Android APK" চলবে (৫–৮ মিনিট)। না চললে Run workflow চাপুন।
-3. শেষ হলে রান পেজের **Artifacts** থেকে `video-player-apk` ডাউনলোড করুন, জিপ খুলে `app-debug.apk` ফোনে ইনস্টল করুন (Unknown sources অনুমতি দিতে হবে)।
+## ✨ প্রধান ফিচারসমূহ (Features)
+- **অটোমেটিক ভিডিও স্ক্যান ও ফোল্ডার ভিউ:** ফোনের স্টোরেজ থেকে সব ভিডিও অটোমেটিক লোড হয় এবং ফোল্ডার অনুযায়ী আলাদাভাবে দেখা যায় (যেমন: Camera, Download, WhatsApp Video)।
+- **MX Player স্টাইল জেসচার কন্ট্রোল:**
+  - বাম পাশে উপরে/নিচে সোয়াইপ করে **Brightness** কমানো-বাড়ানো।
+  - ডান পাশে উপরে/নিচে সোয়াইপ করে **Volume** কমানো-বাড়ানো।
+  - বাম/ডান পাশে ডাবল ট্যাপ করে **10 সেকেন্ড Forward/Backward**।
+- **প্লেব্যাক স্পিড কন্ট্রোল:** `0.5x`, `0.75x`, `1.0x`, `1.25x`, `1.5x`, `2.0x` স্পিডে ভিডিও দেখার সুবিধা।
+- **স্ক্রিন রেশিও ও লক:** `Fit`, `Zoom/Crop`, এবং `Stretch` মোড + ভুল ট্যাপ এড়াতে **Screen Lock** বাটন।
+- **অটো রিজিউম (Auto Resume):** ভিডিও যেখানে বন্ধ করেছিলেন, পরবর্তীতে ঠিক সেখান থেকেই চালু হবে।
+- **সরাসরি ফাইল ম্যানেজার থেকে ওপেন:** ফোনের যেকোনো ফাইল ম্যানেজার থেকে ভিডিওতে ক্লিক করলে এই অ্যাপ দিয়ে প্লে করা যাবে।
 
-## পদ্ধতি ২: নিজের কম্পিউটারে
-প্রয়োজন: Node.js 20, JDK 17, Android Studio (SDK)।
-```bash
-npm install
-npm run android:init   # android প্রজেক্ট, পারমিশন ও আইকন তৈরি
-npm run apk            # android/app/build/outputs/apk/debug/app-debug.apk
-# অথবা Android Studio-তে খুলতে: npm run open
-```
-`www/` ফাইল বদলালে `npm run sync` চালান।
-
-## অ্যাপের নাম/আইডি বদলানো
-`capacitor.config.json`-এ `appId` (যেমন `com.yourname.videoplayer`) ও `appName` বদলান — প্রথম বিল্ডের আগেই করা ভালো।
-
-## Play Store-এর জন্য (Release)
-Debug APK শুধু পরীক্ষার জন্য। প্রকাশের জন্য Android Studio → Build → Generate Signed Bundle/APK দিয়ে নিজের keystore দিয়ে সাইন করুন। keystore হারাবেন না।
-
-## পারমিশন
-ক্যামেরা, মাইক্রোফোন (রেকর্ডিংয়ের জন্য) ও ভিডিও পড়া। প্রথমবার ব্যবহারে অ্যাপ অনুমতি চাইবে।
+## 🚀 গিটহাবে আপলোড করে APK তৈরির নিয়ম (GitHub Actions)
+১. এই ZIP ফাইলটি Extract (আনজিপ) করুন।
+২. GitHub-এ একটি নতুন Repository তৈরি করুন এবং আনজিপ করা সব ফাইল সেখানে আপলোড (Push) করুন।
+৩. আপলোড করার সাথে সাথে GitHub-এর **Actions** ট্যাবে `Build Release APK` অটোমেটিক রান হবে।
+৪. বিল্ড শেষ হলে **Actions -> Build Release APK -> Artifacts** সেকশন থেকে `Offline-Video-Player-APKs.zip` ডাউনলোড করে ফোনে ইনস্টল করুন।
