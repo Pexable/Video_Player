@@ -1,0 +1,10 @@
+{
+  "appId": "com.example.offlinevideoplayer",
+  "appName": "ভিডিও প্লেয়ার",
+  "webDir": "www",
+  "backgroundColor": "#0F1523",
+  "android": {
+    "allowMixedContent": false,
+    "backgroundColor": "#0F1523"
+  }
+}

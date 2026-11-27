@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0F1523">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<title>অফলাইন ভিডিও প্লেয়ার</title>
+<link rel="manifest" href="manifest.json">
+<link rel="icon" href="icons/icon.svg">
+<link rel="apple-touch-icon" href="icons/icon-192.png">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="top">
+  <div class="brand"><svg viewBox="0 0 24 24" width="26" height="26"><path d="M8 5v14l11-7z" fill="currentColor"/></svg><h1>ভিডিও লাইব্রেরি</h1></div>
+  <button id="installBtn" class="chip" hidden>ইনস্টল</button>
+</header>
+
+<main>
+  <div class="tools">
+    <input id="search" type="search" placeholder="ভিডিও খুঁজুন…" aria-label="খুঁজুন">
+    <select id="sort" aria-label="সাজান">
+      <option value="new">নতুন আগে</option>
+      <option value="name">নাম অনুযায়ী</option>
+      <option value="size">সাইজ অনুযায়ী</option>
+    </select>
+  </div>
+  <div class="storage"><div id="storBar"></div></div>
+  <p id="storTxt" class="muted small"></p>
+  <section id="grid" class="grid" aria-live="polite"></section>
+  <div id="empty" class="empty" hidden>
+    <svg viewBox="0 0 24 24" width="64" height="64"><path d="M4 6h11a2 2 0 012 2v8a2 2 0 01-2 2H4a2 2 0 01-2-2V8a2 2 0 012-2zm13 4l5-3v10l-5-3z" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/></svg>
+    <h2>এখনো কোনো ভিডিও নেই</h2>
+    <p>ফোন থেকে ভিডিও যোগ করুন বা নতুন ভিডিও রেকর্ড করুন। সব ভিডিও ইন্টারনেট ছাড়াই চলবে।</p>
+  </div>
+</main>
+
+<nav class="dock">
+  <button id="addBtn" class="btn primary">＋ ভিডিও যোগ করুন</button>
+  <button id="recBtn" class="btn rec"><i></i> রেকর্ড</button>
+</nav>
+<input id="file" type="file" accept="video/*,.mkv,.mp4,.webm,.3gp" multiple hidden>
+<input id="camFallback" type="file" accept="video/*" capture="environment" hidden>
+
+<!-- Player -->
+<div id="player" class="overlay" hidden>
+  <video id="vid" playsinline preload="metadata"></video>
+  <div class="zone l"></div><div class="zone r"></div>
+  <div id="seekHint" class="seekhint"></div>
+  <div id="ui" class="ui">
+    <div class="ui-top">
+      <button id="back" class="ic" aria-label="ফিরে যান">‹</button>
+      <div id="ptitle" class="ptitle"></div>
+      <button id="speed" class="chip">1×</button>
+    </div>
+    <div class="ui-mid">
+      <button id="prev" class="ic" aria-label="আগের">⏮</button>
+      <button id="rew" class="ic" aria-label="১০ সেকেন্ড পিছনে">⟲10</button>
+      <button id="play" class="ic big" aria-label="চালান">▶</button>
+      <button id="fwd" class="ic" aria-label="১০ সেকেন্ড সামনে">10⟳</button>
+      <button id="next" class="ic" aria-label="পরের">⏭</button>
+    </div>
+    <div class="ui-bot">
+      <span id="cur" class="time">0:00</span>
+      <input id="seek" type="range" min="0" max="1000" value="0" aria-label="সময়">
+      <span id="dur" class="time">0:00</span>
+      <button id="fit" class="ic sm" aria-label="স্ক্রিন ফিট">⤢</button>
+      <button id="fs" class="ic sm" aria-label="ফুলস্ক্রিন">⛶</button>
+    </div>
+  </div>
+</div>
+
+<!-- Recorder -->
+<div id="recorder" class="overlay" hidden>
+  <video id="cam" playsinline muted></video>
+  <div class="rec-top"><button id="recClose" class="ic">✕</button><span id="recTime" class="rectime">00:00</span><button id="flip" class="ic">⟲</button></div>
+  <div class="rec-bot"><button id="recGo" class="shutter" aria-label="রেকর্ড শুরু/শেষ"><i></i></button></div>
+</div>
+
+<!-- Action sheet -->
+<div id="sheet" class="sheet" hidden>
+  <div class="sheet-card">
+    <h3 id="sheetTitle"></h3>
+    <button id="shRename" class="row">নাম পরিবর্তন</button>
+    <button id="shSave" class="row">ফোনে সেভ করুন</button>
+    <button id="shDel" class="row danger">মুছে ফেলুন</button>
+    <button id="shClose" class="row">বাতিল</button>
+  </div>
+</div>
+<div id="toast" class="toast" hidden></div>
+<script src="app.js"></script>
+</body>
+</html>

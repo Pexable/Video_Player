@@ -1,0 +1,20 @@
+{
+  "name": "offline-video-player",
+  "version": "1.0.0",
+  "private": true,
+  "description": "অফলাইন ভিডিও প্লেয়ার - Capacitor Android অ্যাপ",
+  "scripts": {
+    "android:init": "cap add android && node scripts/patch-manifest.js && capacitor-assets generate --android && cap sync android",
+    "sync": "cap sync android",
+    "open": "cap open android",
+    "apk": "cd android && ./gradlew assembleDebug"
+  },
+  "dependencies": {
+    "@capacitor/android": "^6.2.0",
+    "@capacitor/core": "^6.2.0"
+  },
+  "devDependencies": {
+    "@capacitor/assets": "^3.0.5",
+    "@capacitor/cli": "^6.2.0"
+  }
+}

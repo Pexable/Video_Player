@@ -1,0 +1,17 @@
+{
+  "name": "অফলাইন ভিডিও প্লেয়ার",
+  "short_name": "ভিডিও প্লেয়ার",
+  "description": "ইন্টারনেট ছাড়াই ভিডিও দেখুন ও রেকর্ড করুন",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "any",
+  "background_color": "#0F1523",
+  "theme_color": "#0F1523",
+  "lang": "bn",
+  "icons": [
+    { "src": "icons/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any maskable" },
+    { "src": "icons/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any maskable" },
+    { "src": "icons/icon.svg", "sizes": "any", "type": "image/svg+xml" }
+  ]
+}
